@@ -4,21 +4,23 @@ from collections import Counter
 from pathlib import Path
 
 input_path = Path(__file__).with_name("input.txt")
-file = input_path.read_text().strip()
+file = input_path.read_text(encoding="utf-8").strip()
+
 
 PATTERN = "roygbv"
 
-i = 0
-j = 0
-char_found = False
+i = 0 # current position
+j = 0 # target position
 highest_distance = 0
 total_distance = 0
 new_pattern = ""
 
+# reorder pattern to the maximize distance
 remaining = Counter(file)
 for char in file:
     j = 0
     highest_distance = 0
+    # get one of remaining characters with the highest distance to current position
     while j < len(PATTERN):
         if remaining[PATTERN[j]] > 0:
             distance = (j - i) % len(PATTERN)
@@ -35,6 +37,7 @@ for char in file:
 print(f"Optimal Distance: {total_distance}")
 print(f"Optimal Pattern: {new_pattern}")
 
+# calculate the distance for the general pattern
 i = 0
 total_distance = 0
 distance = 0
